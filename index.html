@@ -1,90 +1,77 @@
 <!doctype html>
-<html lang="id" xmlns="http://www.w3.org/1999/xhtml">
+<html lang="id">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="x-apple-disable-message-reformatting"><meta name="color-scheme" content="light"><meta name="supported-color-schemes" content="light">
-<title>Kado Tahun Baru Toco untuk Seller</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Template Email Toco</title>
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-body{margin:0;padding:0;background:#FFFFFF;} img{border:0;display:block;} a{color:#16161A;}
-@media (max-width:620px){
-  .w{width:100%!important}
-  .bpad{padding-left:24px!important;padding-right:24px!important}
-  .dnum{font-size:40px!important;line-height:44px!important}
-}
+:root{--ink:#16161A;--muted:#6B6B76;--line:#ECECF0;--bg:#FAFAF7;--card:#FFFFFF;--yellow:#FFD600;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Outfit',Arial,Helvetica,sans-serif;line-height:1.5}
+header{background:var(--yellow);padding:36px 24px 30px}
+.wrap{max-width:1040px;margin:0 auto}
+header h1{margin:0;font-size:34px;line-height:1.15;font-weight:700}
+header p{margin:8px 0 0;font-size:16px;max-width:560px}
+.bar{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:22px 0 8px}
+.bar input{flex:1;min-width:200px;max-width:340px;padding:11px 16px;border:1px solid var(--line);border-radius:999px;font:inherit;background:#fff}
+.count{color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding:12px 0 56px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px;background:#F2F2F5;color:#44444D}
+.tag.status{background:#FFF3B0;color:#6B5500}
+.card h2{margin:0;font-size:20px;line-height:1.25}
+.card p{margin:0;color:var(--muted);font-size:14.5px}
+.meta{font-size:13px;border-top:1px dashed var(--line);padding-top:12px;display:grid;gap:6px}
+.meta b{font-weight:600}
+.meta span{color:var(--muted)}
+.actions{display:flex;gap:10px;margin-top:auto;padding-top:4px}
+.btn{display:inline-block;padding:10px 18px;border-radius:999px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid var(--ink);color:var(--ink)}
+.btn.primary{background:var(--ink);color:#fff}
+.empty{padding:40px 0;color:var(--muted);display:none}
+footer{padding:0 0 40px;color:var(--muted);font-size:13px}
 </style>
 </head>
-<body style="margin:0;padding:0;background:#FFFFFF;">
-<div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;">Tanggal merah dan weekend pun, dana penjualanmu tetap kami cairkan. Cek jadwalnya di sini.&#8203;&#847;&#8203;&#847;&#8203;&#847;&#8203;&#847;&#8203;&#847;&#8203;&#847;</div>
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#FFFFFF;">
-<tr><td align="center" style="padding:0 0 28px;">
-<table role="presentation" class="w" width="600" cellpadding="0" cellspacing="0" style="width:600px;max-width:600px;">
-
-<!-- HERO: full width, "Kado Tahun Baru untuk Kamu!" Placeholder 1200x1200 (retina) -->
-<tr><td style="padding:0;margin:0;font-size:0;line-height:0;">
-  <a href="https://toco.id?utm_source=customerio&utm_medium=email&utm_campaign=kado_tahun_baru_2701&utm_content=hero" style="display:block;font-size:0;line-height:0;text-decoration:none;">
-    <img src="https://yoedhistieras.github.io/toco-things/email/kado-tahun-baru/img/hero.jpg" width="600" alt="Kado Tahun Baru Toco untuk kamu! #BikinRamaiSamaSama" style="display:block;width:100%;max-width:600px;min-width:100%;height:auto;border:0;margin:0;">
-  </a>
-</td></tr>
-
-<!-- BODY COPY 1 -->
-<tr><td class="bpad" style="padding:38px 56px 0;font-family:'Outfit',Arial,Helvetica,sans-serif;font-size:16px;line-height:28px;color:#16161A;">
-  <p style="margin:0 0 24px;">Halo {{ customer.first_name | default: "Kak" }},</p>
-  <p style="margin:0 0 24px;">Terima kasih sudah ikut meramaikan Toco sepanjang tahun ini. Sebagai tanda terima kasih, kami punya <strong>Kado Tahun Baru Toco</strong> buat kamu! &#127873;</p>
-  <p style="margin:0 0 24px;">Biasanya, pencairan dana (disbursement) tidak dilakukan di akhir pekan dan tanggal merah. Tapi khusus awal tahun ini, kami tetap memprosesnya, supaya dana penjualanmu bisa lebih cepat sampai dan kamu bisa memulai 2027 dengan lebih tenang.</p>
-  <p style="margin:0;font-weight:700;">Ini jadwal disbursement Kado Tahun Baru Toco:</p>
-</td></tr>
-
-<!-- JADWAL: 3 kartu tanggal (tetap 3 kolom di mobile) -->
-<tr><td class="bpad" style="padding:18px 51px 0;">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
-    <tr>
-      <td width="33%" valign="top" style="padding:5px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFD600" style="background:#FFD600;border-radius:16px;"><tr><td align="center" style="padding:16px 4px 14px;font-family:'Outfit',Arial,Helvetica,sans-serif;color:#16161A;">
-          <div style="font-size:13px;line-height:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Jumat</div>
-          <div class="dnum" style="font-size:48px;line-height:52px;font-weight:700;padding-top:2px;">1</div>
-          <div style="font-size:14px;line-height:18px;font-weight:600;">Januari 2027</div>
-          <div style="font-size:11px;line-height:14px;padding-top:4px;">Tahun Baru</div>
-        </td></tr></table>
-      </td>
-      <td width="33%" valign="top" style="padding:5px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFD600" style="background:#FFD600;border-radius:16px;"><tr><td align="center" style="padding:16px 4px 14px;font-family:'Outfit',Arial,Helvetica,sans-serif;color:#16161A;">
-          <div style="font-size:13px;line-height:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Minggu</div>
-          <div class="dnum" style="font-size:48px;line-height:52px;font-weight:700;padding-top:2px;">3</div>
-          <div style="font-size:14px;line-height:18px;font-weight:600;">Januari 2027</div>
-          <div style="font-size:11px;line-height:14px;padding-top:4px;">&nbsp;</div>
-        </td></tr></table>
-      </td>
-      <td width="33%" valign="top" style="padding:5px;">
-        <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="#FFD600" style="background:#FFD600;border-radius:16px;"><tr><td align="center" style="padding:16px 4px 14px;font-family:'Outfit',Arial,Helvetica,sans-serif;color:#16161A;">
-          <div style="font-size:13px;line-height:16px;font-weight:700;letter-spacing:1px;text-transform:uppercase;">Senin</div>
-          <div class="dnum" style="font-size:48px;line-height:52px;font-weight:700;padding-top:2px;">4</div>
-          <div style="font-size:14px;line-height:18px;font-weight:600;">Januari 2027</div>
-          <div style="font-size:11px;line-height:14px;padding-top:4px;">&nbsp;</div>
-        </td></tr></table>
-      </td>
-    </tr>
-  </table>
-</td></tr>
-
-<!-- BODY COPY 2 -->
-<tr><td class="bpad" style="padding:26px 56px 0;font-family:'Outfit',Arial,Helvetica,sans-serif;font-size:16px;line-height:28px;color:#16161A;">
-  <p style="margin:0 0 24px;">Waktu dana masuk ke rekening bisa berbeda tergantung bank kamu, ya.</p>
-  <p style="margin:0 0 24px;">Semoga kado kecil ini bikin awal tahunmu makin lancar. Selamat Tahun Baru 2027, dan terima kasih sudah #BikinRamaiSamaSama!</p>
-  <p style="margin:0;">Salam hangat,<br>Tim Toco</p>
-</td></tr>
-
-<!-- CTA -->
-<tr><td align="center" style="padding:30px 24px 0;">
-  <table role="presentation" cellpadding="0" cellspacing="0" align="center"><tr><td bgcolor="#FFD600" style="background:#FFD600;border-radius:999px;"><a href="https://toco.id?utm_source=customerio&utm_medium=email&utm_campaign=kado_tahun_baru_2701&utm_content=cta_pencairan" style="display:inline-block;padding:15px 40px;font-family:'Outfit',Arial,Helvetica,sans-serif;font-size:16px;line-height:20px;font-weight:700;color:#16161A;text-decoration:none;border-radius:999px;">Cek Pencairan Dana</a></td></tr></table>
-</td></tr>
-
-<!-- FOOTER -->
-<tr><td class="bpad" style="padding:34px 28px 6px;font-family:'Outfit',Arial,Helvetica,sans-serif;font-size:12px;line-height:18px;color:#8A8A95;text-align:center;">
-  Kamu menerima email ini karena terdaftar di Toco.<br>PT Toco Ramai Digital · Green Office Park 9, Cisauk, Tangerang 15345<br>
-  <a href="{% unsubscribe_url %}" style="color:#8A8A95;text-decoration:underline;">Berhenti berlangganan</a>
-</td></tr>
-
-</table>
-</td></tr></table>
-</body></html>
+<body>
+<header><div class="wrap">
+  <h1>Template Email Toco</h1>
+  <p>Kumpulan prototype template email untuk keperluan review dan approval. Pilih template untuk melihat tampilan desktop dan mobile.</p>
+</div></header>
+<main class="wrap">
+  <div class="bar">
+    <input id="q" type="search" placeholder="Cari template…" aria-label="Cari template">
+    <div class="count" id="count"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="empty" id="empty">Tidak ada template yang cocok.</div>
+  <footer>Menambah template baru: buat folder di <code>templates/</code>, lalu daftarkan di <code>templates.js</code>.</footer>
+</main>
+<script src="templates.js"></script>
+<script>
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const grid=document.getElementById('grid'),q=document.getElementById('q'),count=document.getElementById('count'),empty=document.getElementById('empty');
+function render(){
+  const term=q.value.trim().toLowerCase();
+  const list=TEMPLATES.filter(t=>(t.title+' '+t.desc+' '+t.audience+' '+t.subject).toLowerCase().includes(term));
+  grid.innerHTML=list.map(t=>`
+    <article class="card">
+      <div class="tags"><span class="tag status">${esc(t.status)}</span><span class="tag">${esc(t.audience)}</span><span class="tag">${esc(t.date)}</span></div>
+      <h2>${esc(t.title)}</h2>
+      <p>${esc(t.desc)}</p>
+      <div class="meta">
+        <div><b>Subject:</b> <span>${t.subject?esc(t.subject):'Belum ditentukan'}</span></div>
+        <div><b>Preview:</b> <span>${esc(t.preview)}</span></div>
+      </div>
+      <div class="actions">
+        <a class="btn primary" href="viewer.html?t=${encodeURIComponent(t.slug)}">Lihat</a>
+        <a class="btn" href="templates/${encodeURIComponent(t.slug)}/index.html" target="_blank" rel="noopener">Buka HTML</a>
+      </div>
+    </article>`).join('');
+  count.textContent=list.length+' template';
+  empty.style.display=list.length?'none':'block';
+}
+q.addEventListener('input',render);render();
+</script>
+</body>
+</html>

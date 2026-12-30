@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Preview Template Email</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#16161A;--muted:#6B6B76;--line:#ECECF0;--bg:#EDEDF0;--yellow:#FFD600;}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Outfit',Arial,Helvetica,sans-serif;line-height:1.5}
+.top{background:#fff;border-bottom:1px solid var(--line);padding:14px 24px}
+.top .row{max-width:1040px;margin:0 auto;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.back{color:var(--ink);font-weight:600;text-decoration:none;font-size:14px}
+h1{margin:0;font-size:20px}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--ink);border-radius:999px;overflow:hidden}
+.seg button{border:0;background:#fff;padding:8px 16px;font:600 14px 'Outfit',Arial,sans-serif;cursor:pointer;color:var(--ink)}
+.seg button.on{background:var(--ink);color:#fff}
+.btn{border:1px solid var(--ink);background:#fff;color:var(--ink);padding:8px 16px;border-radius:999px;font:600 14px 'Outfit',Arial,sans-serif;text-decoration:none;cursor:pointer}
+.inbox{max-width:640px;margin:20px auto 0;padding:0 16px}
+.inbox div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:14px}
+.inbox b{display:block}
+.inbox span{color:var(--muted)}
+.stage{padding:20px 16px 48px;display:flex;justify-content:center}
+iframe{background:#fff;border:1px solid #D9D9DF;border-radius:12px;width:100%;max-width:640px;height:1600px;transition:max-width .2s}
+iframe.mobile{max-width:375px}
+.miss{max-width:640px;margin:60px auto;padding:0 16px;text-align:center}
+</style>
+</head>
+<body>
+<div class="top"><div class="row">
+  <div><a class="back" href="index.html">&larr; Semua template</a><h1 id="title"></h1></div>
+  <div class="tools">
+    <div class="seg" role="group" aria-label="Ukuran tampilan"><button id="bd" class="on">Desktop</button><button id="bm">Mobile</button></div>
+    <a class="btn" id="open" target="_blank" rel="noopener">Buka di tab baru</a>
+    <button class="btn" id="copy">Salin HTML</button>
+  </div>
+</div></div>
+<div class="inbox" id="inbox"></div>
+<div class="stage"><iframe id="f" title="Preview email"></iframe></div>
+<script src="templates.js"></script>
+<script>
+const slug=new URLSearchParams(location.search).get('t');
+const t=TEMPLATES.find(x=>x.slug===slug);
+if(!t){document.querySelector('.stage').innerHTML='<div class="miss"><h2>Template tidak ditemukan</h2><a href="index.html">Kembali ke daftar</a></div>';}
+else{
+  const url='templates/'+encodeURIComponent(t.slug)+'/index.html';
+  const f=document.getElementById('f');
+  document.title=t.title+' - Preview';
+  document.getElementById('title').textContent=t.title;
+  document.getElementById('open').href=url;
+  const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  document.getElementById('inbox').innerHTML='<div><b>'+(t.subject?esc(t.subject):'(Subject belum ditentukan)')+'</b><span>'+esc(t.preview)+'</span></div>';
+  f.src=url;
+  f.onload=()=>{try{f.style.height=(f.contentDocument.documentElement.scrollHeight+4)+'px'}catch(e){}};
+  const bd=document.getElementById('bd'),bm=document.getElementById('bm');
+  function mode(m){f.classList.toggle('mobile',m==='m');bd.classList.toggle('on',m!=='m');bm.classList.toggle('on',m==='m');setTimeout(f.onload,250)}
+  bd.onclick=()=>mode('d');bm.onclick=()=>mode('m');
+  document.getElementById('copy').onclick=async e=>{
+    const b=e.target;
+    try{const r=await fetch(url);await navigator.clipboard.writeText(await r.text());b.textContent='Tersalin!'}
+    catch(err){b.textContent='Gagal menyalin'}
+    setTimeout(()=>b.textContent='Salin HTML',1800);
+  };
+}
+</script>
+</body>
+</html>
