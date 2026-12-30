@@ -3,6 +3,16 @@
 // 2) tambahkan satu objek di bawah ini.
 const TEMPLATES = [
   {
+    slug: "penyesuaian-bi-fast",
+    title: "Penyesuaian Jam Layanan BI-FAST",
+    desc: "Informasi BI-FAST tidak aktif 30 Des 2026 - 5 Jan 2027 pukul 22.00-06.00 WIB; refund mandiri di jam tersebut akan gagal.",
+    audience: "Konsumen",
+    date: "30 Des 2026",
+    status: "Draft",
+    subject: "Info penting: jam layanan BI-FAST disesuaikan 30 Des – 5 Jan",
+    preview: "Selama 30 Des – 5 Jan, refund mandiri jam 22.00–06.00 WIB tidak bisa diproses. Ajukan di jam lain, ya!"
+  },
+  {
     slug: "kado-tahun-baru",
     title: "Kado Tahun Baru Toco",
     desc: "Info disbursement seller tetap berjalan di tanggal 1, 3, dan 4 Januari 2027 (termasuk tanggal merah dan akhir pekan).",
