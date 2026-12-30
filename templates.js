@@ -3,6 +3,16 @@
 // 2) tambahkan satu objek di bawah ini.
 const TEMPLATES = [
   {
+    slug: "ucapan-tahun-baru-2027",
+    title: "Ucapan Tahun Baru 2027",
+    desc: "Email greeting tahun baru 2027 dari Toco: ucapan terima kasih dan harapan untuk tahun yang baru.",
+    audience: "Semua pengguna",
+    date: "30 Des 2026",
+    status: "Draft",
+    subject: "Terima kasih untuk 2026, selamat datang 2027 💛",
+    preview: "Terima kasih sudah jadi bagian dari perjalanan Toco. Semoga 2027 penuh kabar baik untukmu."
+  },
+  {
     slug: "penyesuaian-bi-fast",
     title: "Penyesuaian Jam Layanan BI-FAST",
     desc: "Informasi BI-FAST tidak aktif 30 Des 2026 - 5 Jan 2027 pukul 22.00-06.00 WIB; refund mandiri di jam tersebut akan gagal.",
